@@ -1,133 +1,130 @@
-# API de Gestão Escolar com Spring Boot
+# School Management API · API de Gestão Escolar
 
-![Java](https://img.shields.io/badge/Java-21-blue.svg) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.3.5-brightgreen.svg) ![Maven](https://img.shields.io/badge/Maven-4.0.0-red.svg) ![H2 Database](https://img.shields.io/badge/Database-H2-orange.svg)
+![Java](https://img.shields.io/badge/Java-21-blue.svg) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.5-brightgreen.svg) ![Maven](https://img.shields.io/badge/Maven-red.svg) ![H2 Database](https://img.shields.io/badge/Database-H2-orange.svg)
 
-API RESTful para um sistema simplificado de gestão escolar, desenvolvida com Java e Spring Boot. O projeto permite o gerenciamento completo de Cursos, Alunos e Professores, com uma arquitetura limpa e desacoplada.
+[English](#english) · [Português](#português)
 
----
+## English
 
-## 🚀 Visão Geral das Funcionalidades
+REST API for a simple school management system, built with Java and Spring Boot. It manages courses, students and teachers in a layered architecture.
 
-* **Gerenciamento de Cursos:** CRUD completo (Criar, Ler, Atualizar, Excluir) para cursos, incluindo título e carga horária.
-* **Gerenciamento de Alunos:** CRUD completo para alunos, permitindo associá-los a um curso existente.
-* **Gerenciamento de Professores:** CRUD completo para professores, com suporte para múltiplas turmas e disciplinas.
-* **Interface Web Simples:** Uma página estática (`index.html`) é fornecida para interagir e testar a API diretamente pelo navegador.
-* **Arquitetura em Camadas:** Organização clara do código em camadas de Interface (Controllers), Aplicação (Services e DTOs) e Domínio (Entities e Repositories).
+### Features
 
----
+- Courses: full CRUD, with title and workload.
+- Students: full CRUD, each linked to an existing course.
+- Teachers: full CRUD, with multiple classes and subjects.
+- A static page (`index.html`) to test the API from the browser.
+- Layered code: interface (controllers), application (services and DTOs) and domain (entities and repositories).
 
-## 🛠️ Tecnologias Utilizadas
+### Tech stack
 
-* **Java 21**
-* **Spring Boot 3.3.5**
-* **Spring Data JPA / Hibernate**
-* **Banco de Dados em Memória H2**
-* **Lombok**
-* **Maven**
-* **Frontend:** HTML5, CSS3 e JavaScript puro para a interface de interação.
+Java 21, Spring Boot 3.5.5, Spring Data JPA / Hibernate, H2 (in memory), Lombok, Maven. Front-end page in plain HTML, CSS and JavaScript.
 
----
+### Running
 
-## 🏃‍♀️ Como Rodar a Aplicação
+Requirements: JDK 21+. Maven is optional; the project ships with the Maven Wrapper.
 
-1.  **Pré-requisitos:**
-    * Java JDK 21 ou superior.
-    * Apache Maven (opcional, pois o projeto utiliza o Maven Wrapper).
+```bash
+git clone https://github.com/vmordachini/api-escola-spring.git
+cd api-escola-spring
+./mvnw spring-boot:run        # Linux / macOS
+./mvnw.cmd spring-boot:run    # Windows
+```
 
-2.  **Clone o repositório:**
-    ```bash
-    git clone https://github.com/victormordachini/api-escola-spring.git
-    cd api-escola-spring
-    ```
+The API runs at `http://localhost:8080`. The web page is at `http://localhost:8080/index.html`.
 
-3.  **Execute a aplicação com o Maven Wrapper:**
-    * No Windows:
-        ```bash
-        ./mvnw.cmd spring-boot:run
-        ```
-    * No Linux ou macOS:
-        ```bash
-        ./mvnw spring-boot:run
-        ```
+### Endpoints
 
-4.  A API estará disponível em `http://localhost:8080`. Para acessar a interface web, navegue para **`http://localhost:8080/index.html`**.
+All three resources follow the same pattern:
 
----
-
-## 📚 Endpoints da API
-
-A API segue os padrões REST e utiliza o formato JSON.
-
-### **Curso**
-| Método | Endpoint | Descrição |
+| Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/curso` | Retorna a lista de todos os cursos. |
-| `GET` | `/curso/{id}` | Retorna os detalhes de um curso específico. |
-| `POST` | `/curso` | Cria um novo curso. |
-| `PUT` | `/curso/{id}` | Atualiza um curso existente. |
-| `DELETE`| `/curso/{id}` | Exclui um curso. |
+| `GET` | `/{resource}` | List all |
+| `GET` | `/{resource}/{id}` | Get one |
+| `POST` | `/{resource}` | Create |
+| `PUT` | `/{resource}/{id}` | Update |
+| `DELETE` | `/{resource}/{id}` | Delete |
 
-* **Payload para `POST` / `PUT`:**
-    ```json
-    {
-        "titulo": "Desenvolvimento Web com Spring Boot",
-        "cargaHoraria": 120
-    }
-    ```
+`{resource}` is `curso` (course), `aluno` (student) or `professor` (teacher). Example bodies:
 
-### **Aluno**
-| Método | Endpoint | Descrição |
-| :--- | :--- | :--- |
-| `GET` | `/aluno` | Retorna a lista de todos os alunos. |
-| `GET` | `/aluno/{id}` | Retorna os detalhes de um aluno específico. |
-| `POST` | `/aluno` | Cria um novo aluno. |
-| `PUT` | `/aluno/{id}` | Atualiza um aluno existente. |
-| `DELETE`| `/aluno/{id}` | Exclui um aluno. |
+```json
+// curso
+{ "titulo": "Desenvolvimento Web com Spring Boot", "cargaHoraria": 120 }
 
-* **Payload para `POST` / `PUT`:**
-    ```json
-    {
-        "nome": "Maria Silva",
-        "cpf": 12345678900,
-        "turma": "2B",
-        "idCurso": "uuid-do-curso-aqui"
-    }
-    ```
+// aluno
+{ "nome": "Maria Silva", "cpf": 12345678900, "turma": "2B", "idCurso": "uuid-do-curso-aqui" }
 
-### **Professor**
-| Método | Endpoint | Descrição |
-| :--- | :--- | :--- |
-| `GET` | `/professor` | Retorna a lista de todos os professores. |
-| `GET` | `/professor/{id}`| Retorna os detalhes de um professor. |
-| `POST` | `/professor` | Cria um novo professor. |
-| `PUT` | `/professor/{id}` | Atualiza um professor existente. |
-| `DELETE`| `/professor/{id}`| Exclui um professor. |
+// professor
+{ "nome": "João Souza", "cpf": 98765432100, "turmas": ["2A", "2B"], "disciplinas": ["Matemática", "Algoritmos"] }
+```
 
-* **Payload para `POST` / `PUT`:**
-    ```json
-    {
-        "nome": "João Souza",
-        "cpf": 98765432100,
-        "turmas": ["2A", "2B"],
-        "disciplinas": ["Matemática", "Algoritmos"]
-    }
-    ```
+### Project structure
 
----
-
-## 🏗️ Estrutura do Projeto
-
-O código-fonte é organizado em uma arquitetura de 3 camadas para garantir baixo acoplamento e alta coesão.
-
+```text
 com.senai.projeto_escola
-│
 ├── application
-│   ├── dto         # Data Transfer Objects: desacopla a camada de domínio da interface.
-│   └── service     # Contém a lógica de negócio e as regras da aplicação.
-│
+│   ├── dto          # Data Transfer Objects
+│   └── service      # Business logic
 ├── domain
-│   ├── entity      # Entidades JPA que representam as tabelas do banco de dados.
-│   └── repository  # Interfaces Spring Data JPA para abstrair o acesso aos dados.
-│
+│   ├── entity       # JPA entities
+│   └── repository   # Spring Data JPA repositories
 └── interface_ui
-└── controller  # Controladores REST que expõem os endpoints da API para o mundo externo.
+    └── controller   # REST controllers
+```
+
+## Português
+
+API REST para um sistema simples de gestão escolar, feita com Java e Spring Boot. Gerencia cursos, alunos e professores em uma arquitetura em camadas.
+
+### Funcionalidades
+
+- Cursos: CRUD completo, com título e carga horária.
+- Alunos: CRUD completo, cada aluno associado a um curso existente.
+- Professores: CRUD completo, com várias turmas e disciplinas.
+- Uma página estática (`index.html`) para testar a API pelo navegador.
+- Código em camadas: interface (controllers), aplicação (services e DTOs) e domínio (entities e repositories).
+
+### Tecnologias
+
+Java 21, Spring Boot 3.5.5, Spring Data JPA / Hibernate, H2 (em memória), Lombok, Maven. Página de front-end em HTML, CSS e JavaScript puro.
+
+### Como rodar
+
+Pré-requisitos: JDK 21+. O Maven é opcional, o projeto usa o Maven Wrapper.
+
+```bash
+git clone https://github.com/vmordachini/api-escola-spring.git
+cd api-escola-spring
+./mvnw spring-boot:run        # Linux / macOS
+./mvnw.cmd spring-boot:run    # Windows
+```
+
+A API fica em `http://localhost:8080`. A página web fica em `http://localhost:8080/index.html`.
+
+### Endpoints
+
+Os três recursos seguem o mesmo padrão:
+
+| Método | Endpoint | Descrição |
+| :--- | :--- | :--- |
+| `GET` | `/{recurso}` | Lista todos |
+| `GET` | `/{recurso}/{id}` | Busca um |
+| `POST` | `/{recurso}` | Cria |
+| `PUT` | `/{recurso}/{id}` | Atualiza |
+| `DELETE` | `/{recurso}/{id}` | Exclui |
+
+`{recurso}` é `curso`, `aluno` ou `professor`. Os exemplos de corpo JSON estão na seção em inglês.
+
+### Estrutura do projeto
+
+```text
+com.senai.projeto_escola
+├── application
+│   ├── dto          # Data Transfer Objects
+│   └── service      # Regras de negócio
+├── domain
+│   ├── entity       # Entidades JPA
+│   └── repository   # Repositórios Spring Data JPA
+└── interface_ui
+    └── controller   # Controllers REST
+```
